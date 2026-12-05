@@ -4,24 +4,24 @@
 class SafeC < Formula
   desc "Memory-safe C and C++ checked by clang (safecc, safec++)"
   homepage "https://safe-c-project.github.io"
-  version "0.4.5"
+  version "0.4.6"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   on_macos do
     depends_on "zstd"
     on_arm do
-      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.4.5/safe-c-macos-arm64.tar.gz"
-      sha256 "191ad3ec88ebc4c4449d225785ec1e24b7ee1e4bde36533fe907ea75a9a9c209"
+      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.4.6/safe-c-macos-arm64.tar.gz"
+      sha256 "9775f8bfec66787a449b460f10ed210344e1d04c51bdf4eedd8a99785210879b"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.4.5/safe-c-linux-arm64.tar.gz"
-      sha256 "702a12d011e230233bb60fc0bf6f5148cb20e940296fee451d25891f25d5570b"
+      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.4.6/safe-c-linux-arm64.tar.gz"
+      sha256 "9d1df5faf210853c6d1b99de21d430e87b1c7cdefd6cc60b138a1d7175660eec"
     end
     on_intel do
-      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.4.5/safe-c-linux-x86_64.tar.gz"
-      sha256 "fffce1e7aa4b099364cd0ac1f2bab7857b8f6a2b48a63d72024a90dd8483e6d7"
+      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.4.6/safe-c-linux-x86_64.tar.gz"
+      sha256 "9371764bef7ec6af21957a4fecf0d88687ef0dd39fbf7789a808c8ed5ebd1c02"
     end
   end
 
@@ -57,7 +57,7 @@ class SafeC < Formula
         return x;
       }
     CPP
-    assert_match "is later invalidated",
+    assert_match "'x' points into 'v'",
                  shell_output("#{bin}/safec++ -fsyntax-only push_back.cpp 2>&1", 1)
   end
 end
