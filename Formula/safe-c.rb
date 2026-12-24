@@ -4,25 +4,25 @@
 class SafeC < Formula
   desc "Memory-safe C and C++ checked by clang (safecc, safec++)"
   homepage "https://safe-c-project.github.io"
-  version "0.5.27"
+  version "0.5.28"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   on_macos do
     depends_on macos: :tahoe
     depends_on "zstd"
     on_arm do
-      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.27/safe-c-macos-arm64.tar.gz"
-      sha256 "7bc4ea44e612997d50c02d10536400f4aae17a118b123ace249d473f9e405886"
+      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.28/safe-c-macos-arm64.tar.gz"
+      sha256 "95395638dcb60cba78228a81deaba649eeae707461a3391ff3f9324f7273b5f2"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.27/safe-c-linux-arm64.tar.gz"
-      sha256 "6f2471af5d373ee834934d5980208957585999cc43e6036a55448100336c67d6"
+      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.28/safe-c-linux-arm64.tar.gz"
+      sha256 "0cdf41f97e1ec01fa5d4fabe89421373f5fd54e89bd1dee6f716acb4b59967d4"
     end
     on_intel do
-      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.27/safe-c-linux-x86_64.tar.gz"
-      sha256 "3c2bf523c6207995a646b3e316665901d362f5b2acc1ef95239cf52f70f8d0cf"
+      url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.28/safe-c-linux-x86_64.tar.gz"
+      sha256 "fd9e2c510a9ffe645ed4ce8303629964668b6ac8c43f24ecd3c8aceb23ab3494"
     end
   end
 
@@ -44,7 +44,7 @@ class SafeC < Formula
       }
     C
     assert_match "is used after it was passed to 'consume'",
-                 shell_output("#{bin}/safecc -fsyntax-only move.c 2>&1", 1)
+                 shell_output("#{bin}/safecc -fsyntax-only -fsafe-c-bounds=runtime move.c 2>&1", 1)
 
     # Linux has libstdc++, whose containers Safe C++ is not tested against.
     return unless OS.mac?
@@ -59,6 +59,6 @@ class SafeC < Formula
       }
     CPP
     assert_match "'x' points into 'v'",
-                 shell_output("#{bin}/safec++ -fsyntax-only push_back.cpp 2>&1", 1)
+                 shell_output("#{bin}/safec++ -fsyntax-only -fsafe-c-bounds=runtime push_back.cpp 2>&1", 1)
   end
 end
