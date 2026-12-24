@@ -12,7 +12,7 @@ class SafeC < Formula
     depends_on "zstd"
     on_arm do
       url "https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.28/safe-c-macos-arm64.tar.gz"
-      sha256 "95395638dcb60cba78228a81deaba649eeae707461a3391ff3f9324f7273b5f2"
+      sha256 "c64cad3563cfeef4e0037fb28497de57b04e3acc2f8656c22a0543531d05c146"
     end
   end
   on_linux do
